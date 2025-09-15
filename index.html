@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traverse+ | Jobs to be Done 框架</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --text-color: #333;
+            --bg-color: #f9f9f9;
+            --card-bg: #fff;
+            --shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            margin: 0;
+        }
+        
+        .language-switcher {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .language-btn {
+            background: none;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .language-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .language-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .jtbd-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .jtbd-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .jtbd-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .jtbd-card h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+        }
+        
+        .scenario {
+            background-color: rgba(46, 204, 113, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .solution {
+            background-color: rgba(52, 152, 219, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #777;
+        }
+        
+        @media (max-width: 768px) {
+            .jtbd-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 id="main-title">Traverse+ | Jobs to be Done 框架</h1>
+            <div class="language-switcher">
+                <button class="language-btn active" id="btn-zh">中文</button>
+                <button class="language-btn" id="btn-en">English</button>
+            </div>
+        </header>
+        
+        <div id="zh-content">
+            <h2>用户雇佣 Traverse+ 来完成的工作</h2>
+            
+            <div class="jtbd-grid">
+                <div class="jtbd-card">
+                    <h3>获取可信信息</h3>
+                    <div class="scenario">
+                        <strong>当...</strong> 网上信息互相矛盾且充满广告
+                    </div>
+                    <div class="solution">
+                        <strong>我需要...</strong> 快速获取准确、最新、无偏见的信息
+                    </div>
+                    <p>以便我能做出明智的旅行决策，避免糟糕体验。</p>
+                </div>
+                
+                <div class="jtbd-card">
+                    <h3>避免文化误解</h3>
+                    <div class="scenario">
+                        <strong>当...</strong> 我前往陌生文化环境
+                    </div>
+                    <div class="solution">
+                        <strong>我需要...</strong> 了解本地习俗、规则和禁忌
+                    </div>
+                    <p>以便我能获得尊重，避免陷入尴尬或危险境地。</p>
+                </div>
+                
+                <div class="jtbd-card">
+                    <h3>确保价格透明</h3>
+                    <div class="scenario">
+                        <strong>当...</strong> 我被隐藏费用和虚假低价困扰
+                    </div>
+                    <div class="solution">
+                        <strong>我需要...</strong> 确认最终全部费用，没有陷阱
+                    </div>
+                    <p>以便我能合理规划预算，避免被宰客。</p>
+                </div>
+                
+                <div class="jtbd-card">
+                    <h3>寻找包容性环境</h3>
+                    <div class="scenario">
+                        <strong>当...</strong> 我作为特定身份旅行者（如女性、LGBTQ+）
+                    </div>
+                    <div class="solution">
+                        <strong>我需要...</strong> 找到真正友好和安全的环境
+                    </div>
+                    <p>以便我能安心享受旅行，而不必担心歧视或安全问题。</p>
+                </div>
+                
+                <div class="jtbd-card">
+                    <h3>应对网络问题</h3>
+                    <div class="scenario">
+                        <strong>当...</strong> 我在旅途中网络连接不佳
+                    </div>
+                    <div class="solution">
+                        <strong>我需要...</strong> 离线访问最关键信息
+                    </div>
+                    <p>以便我能在任何情况下都能获取所需信息，不会陷入困境。</p>
+                </div>
+                
+                <div class="jtbd-card">
+                    <h3>解决突发问题</h3>
+                    <div class="scenario">
+                        <strong>当...</strong> 我遇到问题（被拒入境、被宰客）
+                    </div>
+                    <div class="solution">
+                        <strong>我需要...</strong> 快速找到解决方案或寻求帮助
+                    </div>
+                    <p>以便我能快速解决问题，减少损失，继续享受旅程。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="en-content" style="display: none;">
+            <h2>What Users Hire Traverse+ to Do</h2>
+            
+            <div class="jtbd-grid">
+                <div class="jtbd-card">
+                    <h3>Get Trustworthy Information</h3>
+                    <div class="scenario">
+                        <strong>When...</strong> online information is contradictory and full of ads
+                    </div>
+                    <div class="solution">
+                        <strong>I need to...</strong> quickly access accurate, up-to-date, unbiased information
+                    </div>
+                    <p>So I can make informed travel decisions and avoid bad experiences.</p>
+                </div>
+                
+                <div class="jtbd-card">
+                    <h3>Avoid Cultural Misunderstandings</h3>
+                    <div class="scenario">
+                        <strong>When...</strong> I travel to unfamiliar cultural environments
+                    </div>
+                    <div class="solution">
+                        <strong>I need to...</strong> understand local customs, rules and taboos
+                    </div>
+                    <p>So I can gain respect and avoid awkward or dangerous situations.</p>
+                </div>
+                
+                <div class="jtbd-card">
+                    <h3>Ensure Price Transparency</h3>
+                    <div class="scenario">
+                        <strong>When...</strong> I'm troubled by hidden fees and false low prices
+                    </div>
+                    <div class="solution">
+                        <strong>I need to...</strong> confirm the final all-inclusive cost without traps
+                    </div>
+                    <p>So I can plan my budget properly and avoid being overcharged.</p>
+                </div>
+                
+                <div class="jtbd-card">
+                    <h3>Find Inclusive Environments</h3>
+                    <div class="scenario">
+                        <strong>When...</strong> I travel as a specific identity (e.g., female, LGBTQ+)
+                    </div>
+                    <div class="solution">
+                        <strong>I need to...</strong> find truly friendly and safe environments
+                    </div>
+                    <p>So I can enjoy my trip with peace of mind without worrying about discrimination or safety issues.</p>
+                </div>
+                
+                <div class="jtbd-card">
+                    <h3>Handle Connectivity Issues</h3>
+                    <div class="scenario">
+                        <strong>When...</strong> I have poor internet connection during my trip
+                    </div>
+                    <div class="solution">
+                        <strong>I need to...</strong> access critical information offline
+                    </div>
+                    <p>So I can get the information I need in any situation without getting stuck.</p>
+                </div>
+                
+                <div class="jtbd-card">
+                    <h3>Solve Emergency Problems</h3>
+                    <div class="scenario">
+                        <strong>When...</strong> I encounter problems (denied entry, overcharged)
+                    </div>
+                    <div class="solution">
+                        <strong>I need to...</strong> quickly find solutions or seek help
+                    </div>
+                    <p>So I can resolve issues quickly, minimize losses, and continue enjoying my journey.</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p id="footer-text">Traverse+ - 让旅行更安心、更可靠</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const btnZh = document.getElementById('btn-zh');
+            const btnEn = document.getElementById('btn-en');
+            const contentZh = document.getElementById('zh-content');
+            const contentEn = document.getElementById('en-content');
+            const mainTitle = document.getElementById('main-title');
+            const footerText = document.getElementById('footer-text');
+            
+            btnZh.addEventListener('click', function() {
+                contentZh.style.display = 'block';
+                contentEn.style.display = 'none';
+                btnZh.classList.add('active');
+                btnEn.classList.remove('active');
+                mainTitle.textContent = 'Traverse+ | Jobs to be Done 框架';
+                footerText.textContent = 'Traverse+ - 让旅行更安心、更可靠';
+            });
+            
+            btnEn.addEventListener('click', function() {
+                contentZh.style.display = 'none';
+                contentEn.style.display = 'block';
+                btnEn.classList.add('active');
+                btnZh.classList.remove('active');
+                mainTitle.textContent = 'Traverse+ | Jobs to be Done Framework';
+                footerText.textContent = 'Traverse+ - Making travel safer and more reliable';
+            });
+        });
+    </script>
+</body>
+</html>
