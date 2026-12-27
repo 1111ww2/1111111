@@ -1,6 +1,6 @@
 # Traverse+ · 旅行者需求分析
 
-[查看中英双语页面](https://1111ww2.github.io/1111111/)
+[查看中英双语页面](https://1111ww2.github.io/traverse-plus-travel-research/)
 
 旅行信息互相矛盾时，游客怎样判断哪条可信？到达陌生城市后，遇到断网或突发状况怎么办？
 
